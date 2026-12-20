@@ -14,9 +14,9 @@ image: "https://donkeyanaphora.github.io/assets/images/thumbnail.png"
 
 ## Introduction
 
-I've been thinking about a conversation I had with a former colleague about language that defies ordinary usage. More specifically, expressions that push back against the core tenet of [distributional hypothesis](https://en.wikipedia.org/wiki/Distributional_semantics) and yet carry high degrees of intentionality and depth.
+I've been thinking about a conversation I had with a former colleague about language that defies ordinary usage. More specifically, expressions that challenge or subvert our expectations of meaning and usage and yet carry high degrees of intentionality and depth.
 
-When Kafka wrote "A cage went in search of a bird," he created something that on the surface seems impossible and yet expresses a profound and insidious truth. Current AI systems, for all their linguistic sophistication, rarely produce such language spontaneously. They excel at coherent, informative prose but struggle with the kind of intentional violations that define great literature.
+When Kafka wrote "A cage went in search of a bird," he created something that on the surface seems impossible and yet expresses a profound and insidious truth. Current AI systems, for all their linguistic sophistication, rarely produce such language spontaneously. They excel at coherent, informative prose but seem to struggle with and even suppress the kind of intentional violations that define great literature.
 
 In this post, I'm dog-earing these thoughts to revisit later. The aim here is to understand what makes these expressions work and more critically, the mechanisms by which models may surface or suppress them.
 
@@ -50,46 +50,42 @@ In this post, I'm dog-earing these thoughts to revisit later. The aim here is to
 
 ### Core Characteristics
 
-Because of their intentionality and depth, I’m going to call these violations of “ordinary use” **extra-ordinary use**, or **ExO language**. They don’t obscure meaning; instead, they elucidate by way of contradiction or violated expectation. These literary examples share a unifying feature: they present a **literal semantic breakdown** in one domain that creates insightful or profound resonance in another (metaphorical, allegorical, or abstract).
-
-As David Foster Wallace said, “we all know there’s no quicker way to empty a joke of its peculiar magic than to explain it,” and the same is true of figurative language. Still, it’s worth illustrating how these expressions *may* resolve through a figurative reinterpretation, albeit with some loss of “magic”:
-
-* "Two distincts, division none" - two bodies, one soul
-* "A cage went in search of a bird" - oppression seeks freedom
-* "You must go on. I can't go on. I'll go on." - I don't choose to continue; it’s compulsory
-
-In each case, the reader encounters a jarring violation of expectation that is only resolved through a figurative reinterpretation. One way to capture that pattern is:
-
-$$
-\text{⟦φ⟧}_{\text{literal}} = \text{⊘} \quad ; \quad \text{⟦φ⟧}_{\text{figurative}} = \psi
-$$
-
-Here, ⟦φ⟧ denotes the interpretation of expression φ, ⊘ indicates a semantic anomaly (a violation of expectation), and ψ the emergent or resolved meaning. Framed this way, two of ExO language’s core properties are built directly into the notation:
-
-* **Surface-level anomaly**: under a literal reading, expectations are violated, i.e., ( $\text{⟦φ⟧}_{\text{lit}}=\text{⊘}$ ) (a cage can't search, ice can't be hot, distincts can't lack division etc).
-* **Recoverability**: despite that violation or collapse, a coherent reading exists, i.e., there is some ($\psi$) such that ($\text{⟦φ⟧}_{\text{fig}}=\psi$).
-
-However, in practice, strong ExO lines also tend to carry:
-
+* **Surface-level anomaly**: under a literal reading, expectations are violated, (a cage can't search, distincts can't lack division etc).
+* **Recoverability**: despite that violation or collapse, a coherent reading exists, i.e., there is some interpretation in which they resolve.
 * **Intent signal**: the violation feels deliberate and motivated within the larger context.
 * **Irreducibility**: paraphrase diminishes the associative effects (the deviation is doing semantic work that a literal restatement can’t).
 
-Ultimately, these examples illustrate how expressions can fracture under a literal reading yet resolve in an imaginative one. The purpose of the notation is not to serve as a definition, but to make that fracture/violation explicit thus clarifying how base model objectives rooted in next token prediction or post-training strategies optimized on user preferences (helpfulness, coherence, etc.) could steer models away from ExO language. If we want systems that embrace deliberate, meaningful rule-bending, we’ll need objectives, benchmarks, or sampling techniques that more actively encourage it.
+Because of their intentionality and depth, I’m going to call these violations of “ordinary use” **extra-ordinary use**, or **ExO language**. They don’t obscure meaning; instead, they elucidate by way of contradiction or violated expectation. These literary examples share a unifying feature: they present a **literal semantic breakdown** in one domain that creates insightful or profound resonance in another (metaphorical, allegorical, or abstract).
+
+<!-- It give examples of how these expressions *may* resolve through a figurative reinterpretation. Though the effect of which may be similar to ruining a joke by explaining it, alas... -->
+
+<!-- * "Two distincts, division none" - two bodies, one soul
+* "A cage went in search of a bird" - oppression seeks freedom
+* "You must go on. I can't go on. I'll go on." - I don't choose to continue; it’s compulsory -->
+
+<!-- In each case, the reader encounters a jarring violation of expectation that is only resolved through a figurative reinterpretation. As far as I can tell each -->
+
+<!-- * **Surface-level anomaly**: under a literal reading, expectations are violated, (a cage can't search, distincts can't lack division etc).
+* **Recoverability**: despite that violation or collapse, a coherent reading exists, i.e., there is some interpretation in which they resolve.
+* **Intent signal**: the violation feels deliberate and motivated within the larger context.
+* **Irreducibility**: paraphrase diminishes the associative effects (the deviation is doing semantic work that a literal restatement can’t). -->
+
+<!-- Ultimately, these examples illustrate how expressions can fracture under a literal reading yet resolve in an imaginative one. The purpose of the notation is not to serve as a definition, but to make that fracture/violation explicit thus clarifying how base model objectives rooted in next token prediction or post-training strategies optimized on user preferences (helpfulness, coherence, etc.) could steer models away from ExO language. If we want systems that embrace deliberate, meaningful rule-bending, we’ll need objectives, benchmarks, or sampling techniques that more actively encourage it. -->
 
 ## Why Might Current AI Struggle Here?
 Current language models face several systematic barriers to producing ExO language; at this point many of these are my own thoughts or fan theory rather than concrete fact, but nevertheless here they are: 
 
 ### Base Training
-Though profound literature and instances of ExO exist in pretraining corpora (Project Gutenberg, Books1-3, etc), against which many base models like GPT and Llama have been tuned, it's statistically underrepresented. By definition, semantic violations are rare. Even within Pulitzer Prize winning articles, books, etc the instances of profound subversions of meaning and use (as impactful as they may be) are few and far between. That being said, even if a model encountered notable instances of ExO language they are by definition violations of *ordinary usage*, the very pattern the model is optimizing *towards*. Given the prefix "That is, hot" the continuation " ice" is unlikely, lying on the tail end of the distribution for the proposed words to come. From a decoding perspective sequences like "hot ice" are absolutely possible, but not probable, so then what sort of sampling strategy could surface them?
+Though profound literature and instances of ExO exist in pre-training corpora (Project Gutenberg, Books1-3, etc), against which many base models like GPT and Llama have been tuned, it's statistically underrepresented. By definition, semantic violations are rare. Even within Pulitzer Prize winning articles, books, etc the instances of profound subversions of meaning and use (as impactful as they may be) are few and far between. That being said, even if a model encountered notable instances of ExO language they are by definition violations of *ordinary usage*, the very pattern the model is optimizing *towards*. Given the prefix "That is, hot" the continuation " ice" is unlikely, lying on the tail end of the distribution for the proposed words to come. From a decoding perspective sequences like "hot ice" are absolutely possible, but not probable, so then what sort of sampling strategy could surface them?
 
-At this point the easiest way to turn the improbable into probable (as in the case of "hot ice" or "I can't go on, I'll go on") is to condition the model on the exact instances in which they have *already* occurred. Insofar as we care about seeing ExO on the page our job here is done, but if we care about the generation of *new* forms of ExO, new intentional rule breaking, e.g., the meaningful violations that extend beyond imitation, we have made 0 progress. 
+At this point the easiest way to turn the improbable into probable (as in the case of "hot ice" or "I can't go on, I'll go on") is to condition the model on the exact instances in which they have *already* occurred. Insofar as we care about seeing ExO on the page our job here is done, but if we care about the generation of *new* forms of ExO, new intentional rule breaking, e.g., the meaningful violations that extend beyond imitation, we have made no progress. 
 
 ExO sequences are in fact hiding somewhere in the set of possible generations, but the question remains what objectives or sampling techniques could possibly surface them? This might be as good a time as any to question the very foundation, the model architecture, and at the very least consider whether next token prediction is even the right framework for ExO language. For example, does it make sense to say that we cogitate left to right one word at a time, and then make some sort of value judgement accept/reject on the final form these sequential trajectories? Or are there alternative strategies that may better align with our own ideation process?[^1] 
 
 ### Post-training
 From a post-training perspective there are likely a few culprits or rather one culprit that hurts in different ways, preventing the emergence of ExO. The first of which is as simple as task absence, e.g., the under-representation of ExO demonstrations in the instruction/demonstration datasets upon which the base models we discussed earlier are further optimized. Honestly, what sort of standalone questions would even elicit a demonstration of intentional semantic rule breaking "please reshape my perspective of X?" 
 
-My gut tells me that ExO emerges from a very different kind of language game, one that is culturally and historically situated[^2] and doesn't cleanly fit into the box of *instruction following* (a game whose economic utility maps more directly to an ROI). To further this point, I would argue that Kafka (or any writer, poet, activist) for that matter was not following an instruction. The aim was to subvert meaning, to reshape the linguistic pathways through which we talk and *think* about the world.[^3] Though you could argue that someone probably instructed Kafka to "write more of XYZ" or that speech writers are instructed to put some idea into the form of compelling rhetoric, but even so it's very hard to imagine these instructions stripped of the socio-political landscape in which they are motivated and dropped into some instruction/demonstration dataset. Just to be clear this isn't to say there's some irreducibly human or non-optimizable dimension of ExO, as I mentioned before these are just my ramblings.
+My gut tells me that ExO emerges from a very different kind of language game, one that is culturally and historically situated[^2] and doesn't cleanly fit into the box of *instruction following* (a game whose economic utility maps more directly to an ROI). To further this point, I would argue that Kafka (or any writer, poet, activist) for that matter was not following an instruction. The aim was to subvert meaning, to reshape the linguistic pathways through which we talk and *think* about the world.[^3] Though you could argue that someone probably instructed Kafka to "write more of XYZ" or that speech writers are instructed to put some idea into the form of compelling rhetoric, but even so it's very hard to imagine these instructions stripped of the socio-political landscape in which they are motivated and dropped into some instruction/demonstration dataset. Just to be clear this isn't to say there's some irreducibly human or non-optimizable dimension of ExO, it's just unclear to me what it would look like.
 
 Before moving onto the next topic in post-training it's worth reiterating our point from earlier about ExO expressions like "hot ice" surfacing as our prior gets closer to the original passage in which it occurs:
 
