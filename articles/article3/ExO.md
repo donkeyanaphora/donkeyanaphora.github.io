@@ -112,7 +112,14 @@ This seems like an interesting way to overcome the hurdles we discussed earlier,
 
 ## Closing Thoughts
 
-Just because models can exhibit surprisal or violate semantic expectations (under certain constraints) doesn't mean they possess the ability to do so meaningfully. Ultimately, the goal is to understand whether machines can develop the kind of novel, conceptual re-framings that define ExO language and to build evaluation frameworks that recognize this kind of rhetorical force when it emerges. In short, we need benchmarks and methodologies that do not suppress, but instead reward "wondrous strange snow."[^5]
+<!-- Just because models can exhibit surprisal or violate semantic expectations (under certain constraints) doesn't mean they possess the ability to do so meaningfully. Ultimately, the goal is to understand whether machines can develop the kind of novel, conceptual re-framings that define ExO language and whether evaluation frameworks that recognize this kind of rhetorical force when it emerges are even feasible. or are we chasing hot ice and wonderous strange snow 
+
+In short, we need benchmarks and methodologies that do not suppress, but instead reward "wondrous strange snow."[^5] are there objectives that can reward these types of generations, or  -->
+<!-- whether any such benchmarks or methodologies that do not suppress, but instead reward "wondrous strange snow." -->
+
+Getting a model to violate semantic expectations is as easy as increasing the temperature parameter, but ensuring that the discord resolves meaningfully seems to be an open question.
+
+When Theseus reads a play described as "merry and tragical, tedious and brief," he mockingly responds to the blatant paradox with "hot ice and wondrous strange snow," and then asks, "How shall we find concord of this discord?" I believe that's the central question here. What sort of training objectives, or evaluation frameworks (if any) can find that concord?[^5] 
 
 ## Key Resources
 
@@ -160,4 +167,4 @@ Though judgments about creativity and artistic merit are heavily influenced by t
 
 [^4]: Holtzman et al.'s *The Curious Case of Neural Text Degeneration* (2019) explores this problem and introduces nucleus sampling as one approach.
 
-[^5]: ⭐ *Shoutout to my good friend Joshua for the stimulating convo, the amazing Shakespeare examples and great resources on literary devices + Richard Rorty. And shout-out to Henry too for the great convos on AGI/ARC and thoughts on diffusion-based and RL approaches. And last but not least shoutout to Noel for her core contributions on aesthetics and philosophical insights on creativity and intelligence*
+[^5]: ⭐ *Thanks to my good friend Joshua for the stimulating convo, the amazing Shakespeare examples and great resources on literary devices + Richard Rorty. Also, to Noel for her core contributions and great convos on aesthetics, creativity, and intelligence*
