@@ -50,12 +50,20 @@ In this post, I'm dog-earing these thoughts to revisit later. The aim here is to
 
 ### Core Characteristics
 
+Because of their intentionality and depth, I’m going to call these violations of “ordinary use” **extra-ordinary use**, or **ExO language**. They don’t obscure meaning; instead, they elucidate by way of contradiction or violated expectation
+
+Take for example the Kafka quote, "a cage went in search of a bird." The surface level anomaly is that cages don't search, but, despite this violation everything feels deliberate, leading the reader to consider other interpretations, things like "systems of confinement go looking for people to confine," etc. However, most attempts to paraphrase diminishes the associative effects of the original and with this there seems to be an irreducibility to each of these examples.
+
+The purpose of this account is not to serve as a criteria or definition for ExO language, but to make that violation and its resolution explicit because I think this makes it easier to understand why base model objectives rooted in next token prediction or post-training strategies optimized on user preferences (helpfulness, coherence, etc.) could steer models away from this type of language.
+
+<!-- Because of their intentionality and depth, I’m going to call these violations of “ordinary use” **extra-ordinary use**, or **ExO language**. They don’t obscure meaning; instead, they elucidate by way of contradiction or violated expectation. These literary examples present a **literal semantic breakdown** in one domain that creates insightful or profound resonance in another (metaphorical, allegorical, or abstract). As I see it they all share the following features:
+
 * **Surface-level anomaly**: under a literal reading, expectations are violated, (a cage can't search, distincts can't lack division etc).
-* **Recoverability**: despite that violation or collapse, a coherent reading exists, i.e., there is some interpretation in which they resolve.
-* **Intent signal**: the violation feels deliberate and motivated within the larger context.
+* **Recoverability**: despite that violation or collapse, a coherent reading exists, i.e., there is some interpretation in which they resolve (e.g. two distincts, division none becomes two bodies one soul, a cage went in search of a bird expresses something akin to oppression seeking freedom).
+* **Intent signal**: the violation feels deliberate and motivated within the larger context (separating ExO from nonsense or random experimentation). 
 * **Irreducibility**: paraphrase diminishes the associative effects (the deviation is doing semantic work that a literal restatement can’t).
 
-Because of their intentionality and depth, I’m going to call these violations of “ordinary use” **extra-ordinary use**, or **ExO language**. They don’t obscure meaning; instead, they elucidate by way of contradiction or violated expectation. These literary examples share a unifying feature: they present a **literal semantic breakdown** in one domain that creates insightful or profound resonance in another (metaphorical, allegorical, or abstract).
+The purpose of this account is not to serve as a definition, but to make that fracture/violation and its resolution explicit thus clarifying how base model objectives rooted in next token prediction or post-training strategies optimized on user preferences (helpfulness, coherence, etc.) could steer models away from ExO language -->
 
 <!-- It give examples of how these expressions *may* resolve through a figurative reinterpretation. Though the effect of which may be similar to ruining a joke by explaining it, alas... -->
 
