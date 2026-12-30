@@ -97,7 +97,7 @@ $$
 <a href="https://www.desmos.com/3d/a8l7iozpkg">
   <img src="https://www.desmos.com/calc-3d-thumbs/production/version/vneb3kclie/28dcc360-a562-11f0-8a7e-3186abbe9703.png" 
        alt="Interactive 3D Visualization" 
-       style="max-width: 60%; border: 1px solid var(--section-border);">
+       style="max-width: 60%; border: 1px solid var(--panel-border);">
 </a>
 
 <p style="text-align: center; font-size: 0.9em; margin-top: 0.5rem;">

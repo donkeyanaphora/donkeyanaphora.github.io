@@ -5,9 +5,9 @@
 
 /* Container, layout & typography */
 article.markdown-body{
-  border:3px double var(--section-border);
-  background:var(--passage-bg);
-  padding:1rem;
+  border:3px outset var(--panel-border);
+  background:var(--panel-bg);
+  padding:1rem 1.5rem;
 
   margin:0 auto;
   width:100%;
@@ -65,7 +65,7 @@ article.markdown-body th,
 article.markdown-body td{
   padding:.45em .65em;
   text-align:left;
-  border:1px solid var(--section-border);
+  border:1px solid var(--panel-border);
   white-space:nowrap;
   vertical-align:baseline;       /* avoid floaty inline math */
 }
@@ -108,6 +108,7 @@ article.markdown-body td mjx-container{
 /* ───── Mobile typography tweaks ───── */
 @media screen and (max-device-width:480px){
   article.markdown-body{
+    padding:1rem;
     font-size:1.15rem;
     line-height:1.6;
   }
@@ -121,10 +122,4 @@ article.markdown-body td mjx-container{
   article.markdown-body mjx-container[jax="CHTML"][display="true"]{
     margin:1.5em 0;
   }
-}
-
-/* ───── Article floating Back button ───── */
-.back-btn{
-  right:1rem;
-  bottom:5.2rem;  /* stacked above other buttons */
 }
