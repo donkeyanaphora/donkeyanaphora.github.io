@@ -21,10 +21,8 @@
 /* Night: stars */
 html.theme-dark{
   --bg-col: #04041c;
-  --sky:
-    radial-gradient(circle at 20px 30px, #fff 1px, transparent 2px) 0 0/210px 190px,
-    radial-gradient(circle at 90px 80px, #ffee99 1.5px, transparent 2.5px) 0 0/310px 270px,
-    radial-gradient(circle at 60px 120px, #99ccff 1px, transparent 2px) 0 0/170px 230px;
+  --sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='760' stroke-linecap='round'%3E%3Cpath stroke='%23fff' stroke-width='3' d='M20 30h0M20 220h0M20 410h0M20 600h0M230 30h0M230 220h0M230 410h0M230 600h0M440 30h0M440 220h0M440 410h0M440 600h0M650 30h0M650 220h0M650 410h0M650 600h0'/%3E%3Cpath stroke='%23fe9' stroke-width='4' d='M90 80h0M90 333h0M90 586h0M370 80h0M370 333h0M370 586h0M650 80h0M650 333h0M650 586h0'/%3E%3Cpath stroke='%239cf' stroke-width='3' d='M60 120h0M60 373h0M60 626h0M228 120h0M228 373h0M228 626h0M396 120h0M396 373h0M396 626h0M564 120h0M564 373h0M564 626h0M732 120h0M732 373h0M732 626h0'/%3E%3C/svg%3E");
+  --ground: url("../images/ground-night.png");
 
   --txt: #dde2f2;
   --h1: #ffee58;
@@ -184,7 +182,6 @@ body::after {
   background: var(--ground, url("../images/ground.png")) center bottom / 720px 102px repeat-x;
   image-rendering: pixelated;
 }
-html.theme-dark body::after { filter: brightness(.45) saturate(.8); }
 body {
   background: var(--bg-col);
   color: var(--txt);

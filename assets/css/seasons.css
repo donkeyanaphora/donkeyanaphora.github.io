@@ -15,6 +15,13 @@ html {
 [data-season="fall"] { --maples: url("../images/yard/maples-fall.png"); --arbor: url("../images/yard/arbor-fall.png"); --ground: url("../images/seasons/ground-fall.png"); }
 [data-season="winter"] { --maples: url("../images/yard/maples-winter.png"); --arbor: url("../images/yard/arbor-winter.png"); --ground: url("../images/seasons/ground-winter.png"); --fence: url("../images/yard/fence-winter.png"); }
 
+/* The same pictures, already dark, for night */
+.theme-dark { --maples: url("../images/yard/maples-summer-night.png"); --arbor: url("../images/yard/arbor-summer-night.png"); --fence: url("../images/yard/fence-night.png"); }
+.theme-dark[data-season="spring"] { --maples: url("../images/yard/maples-spring-night.png"); --arbor: url("../images/yard/arbor-spring-night.png"); --ground: url("../images/seasons/ground-spring-night.png"); }
+.theme-dark[data-season="summer"] { --maples: url("../images/yard/maples-summer-night.png"); --arbor: url("../images/yard/arbor-summer-night.png"); --ground: url("../images/seasons/ground-summer-night.png"); }
+.theme-dark[data-season="fall"] { --maples: url("../images/yard/maples-fall-night.png"); --arbor: url("../images/yard/arbor-fall-night.png"); --ground: url("../images/seasons/ground-fall-night.png"); }
+.theme-dark[data-season="winter"] { --maples: url("../images/yard/maples-winter-night.png"); --arbor: url("../images/yard/arbor-winter-night.png"); --ground: url("../images/seasons/ground-winter-night.png"); --fence: url("../images/yard/fence-winter-night.png"); }
+
 /* The fence stands behind the grass, so it shares the ground's layer */
 body::after {
   height: calc(46 * var(--px) + var(--lift));
@@ -34,8 +41,6 @@ html::after {
     var(--arbor) right var(--right) bottom calc(var(--lift) - 13 * var(--px)) / calc(84 * var(--px)) calc(103 * var(--px)) no-repeat;
   image-rendering: pixelated;
 }
-html.theme-dark::after { filter: brightness(.6) saturate(.9); }
-.theme-dark[data-season="winter"] body::after { filter: brightness(.5) saturate(2); }
 
 /* Petals and leaves fall from the branches to the ground */
 [data-season]::before {
