@@ -8,7 +8,7 @@ html {
   --px: 3px;     /* size of one drawn pixel */
   --lift: 0px;   /* raises a smaller yard so it still stands on the grass */
   --left: max(-67 * var(--px), (100vw - 740px) / 4 - 105 * var(--px));
-  --right: max(0px, (100vw - 740px) / 4 - 30 * var(--px));
+  --right: max(-8 * var(--px), (100vw - 740px) / 4 - 42 * var(--px));
 }
 [data-season="spring"] { --maples: url("../images/yard/maples-spring.png"); --arbor: url("../images/yard/arbor-spring.png"); --ground: url("../images/seasons/ground-spring.png"); }
 [data-season="summer"] { --maples: url("../images/yard/maples-summer.png"); --arbor: url("../images/yard/arbor-summer.png"); --ground: url("../images/seasons/ground-summer.png"); }
@@ -31,7 +31,7 @@ html::after {
   pointer-events: none;
   background:
     var(--maples) left var(--left) bottom var(--lift) / calc(210 * var(--px)) calc(160 * var(--px)) no-repeat,
-    var(--arbor) right var(--right) bottom calc(var(--lift) - 13 * var(--px)) / calc(72 * var(--px)) calc(103 * var(--px)) no-repeat;
+    var(--arbor) right var(--right) bottom calc(var(--lift) - 13 * var(--px)) / calc(84 * var(--px)) calc(103 * var(--px)) no-repeat;
   image-rendering: pixelated;
 }
 html.theme-dark::after { filter: brightness(.6) saturate(.9); }
