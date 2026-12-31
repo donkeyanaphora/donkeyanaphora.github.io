@@ -12,7 +12,7 @@
   --hover-bg: #ffee58;
   --hover-txt: #000080;
 
-  --panel-bg: #f1f6fc;      /* sections, articles, buttons, footer */
+  --panel-bg: #f1f6fc;      /* sections, articles, buttons */
   --panel-border: #d3e0ef;
   --bar-bg: #1f4fa8;        /* section title bars */
   --card-bg: #fff;
@@ -306,16 +306,6 @@ blockquote {
   transition: border-color .25s ease;
 }
 
-/* ========== FOOTER ========== */
-footer {
-  margin-top: auto;
-  border-top: 3px outset var(--panel-border);
-  padding: 1rem;
-  font-size: .9rem;
-  background: var(--panel-bg);
-  transition: background-color .25s ease;
-}
-
 /* ========== FLOATING BUTTONS ========== */
 .float-btn {
   position: fixed;
@@ -403,10 +393,6 @@ body {
 main.content,
 #wrapper {
   flex: 1 0 auto;
-}
-
-footer {
-  flex-shrink: 0;
 }
 
 /* gross patch to make sure citations dont get weird spacing

@@ -84,7 +84,7 @@ html::after {
 /* Smaller windows get a smaller yard. The narrowest also get a clearing at the end
    of the page, where you can see all of it */
 @media (max-width: 1099.98px) { html { --px: 2px; --lift: 25px; } }
-@media (max-width: 999.98px) { #wrapper { padding-bottom: 300px; } }
+@media (max-width: 999.98px) { #wrapper { padding-bottom: 350px; } }
 
 /* The crystal ball looks like plain text until you point at it */
 #crystal { all: unset; cursor: pointer; display: inline-block; }
