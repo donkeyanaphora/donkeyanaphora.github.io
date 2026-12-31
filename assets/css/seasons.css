@@ -1,24 +1,37 @@
-/* The tree is always there, green, standing on the ground from main.css.
+/* The backyard: two maples with a hammock on the left, the arbor and brick path on
+   the right, and a picket fence between them. It stands on the ground from main.css.
    seasons.js sets data-season on <html> when the crystal ball is clicked,
-   which changes the tree and ground and adds petals, leaves or snow. */
-html { --tree: url("../images/seasons/tree-summer.png"); }
-[data-season="spring"] { --tree: url("../images/seasons/tree-spring.png"); --ground: url("../images/seasons/ground-spring.png"); }
-[data-season="summer"] { --tree: url("../images/seasons/tree-summer.png"); --ground: url("../images/seasons/ground-summer.png"); }
-[data-season="fall"]   { --tree: url("../images/seasons/tree-fall.png");   --ground: url("../images/seasons/ground-fall.png"); }
-[data-season="winter"] { --tree: url("../images/seasons/tree-winter.png"); --ground: url("../images/seasons/ground-winter.png"); }
+   which changes the pictures and adds petals, leaves or snow. */
+html {
+  --maples: url("../images/yard/maples-summer.png"); --arbor: url("../images/yard/arbor-summer.png");
+  --fence: url("../images/yard/fence.png");
+  --px: 3px;     /* size of one drawn pixel */
+  --lift: 0px;   /* raises a smaller yard so it still stands on the grass */
+  --left: max(-67 * var(--px), (100vw - 740px) / 4 - 105 * var(--px));
+  --right: max(0px, (100vw - 740px) / 4 - 30 * var(--px));
+}
+[data-season="spring"] { --maples: url("../images/yard/maples-spring.png"); --arbor: url("../images/yard/arbor-spring.png"); --ground: url("../images/seasons/ground-spring.png"); }
+[data-season="summer"] { --maples: url("../images/yard/maples-summer.png"); --arbor: url("../images/yard/arbor-summer.png"); --ground: url("../images/seasons/ground-summer.png"); }
+[data-season="fall"] { --maples: url("../images/yard/maples-fall.png"); --arbor: url("../images/yard/arbor-fall.png"); --ground: url("../images/seasons/ground-fall.png"); }
+[data-season="winter"] { --maples: url("../images/yard/maples-winter.png"); --arbor: url("../images/yard/arbor-winter.png"); --ground: url("../images/seasons/ground-winter.png"); --fence: url("../images/yard/fence-winter.png"); }
 
-/* The tree: 88x98 art pixels drawn at 3x, in the middle of the left margin */
-html { --tree-x: max(-24px, calc((100vw - 740px) / 4 - 132px)); }
+/* The fence stands behind the grass, so it shares the ground's layer */
+body::after {
+  height: calc(46 * var(--px) + var(--lift));
+  background:
+    var(--ground, url("../images/ground.png")) center bottom / 720px 102px repeat-x,
+    var(--fence) center bottom var(--lift) / calc(48 * var(--px)) calc(46 * var(--px)) repeat-x;
+}
 html::after {
   content: "";
   position: fixed;
-  left: var(--tree-x);
-  bottom: 58px;
-  width: 264px;
-  height: 294px;
+  inset: auto 0 0;
+  height: calc(160 * var(--px) + var(--lift));
   z-index: -1;
   pointer-events: none;
-  background: var(--tree) 0 0 / 100% 100% no-repeat;
+  background:
+    var(--maples) left var(--left) bottom var(--lift) / calc(210 * var(--px)) calc(160 * var(--px)) no-repeat,
+    var(--arbor) right var(--right) bottom calc(var(--lift) - 13 * var(--px)) / calc(72 * var(--px)) calc(103 * var(--px)) no-repeat;
   image-rendering: pixelated;
 }
 html.theme-dark::after { filter: brightness(.6) saturate(.9); }
@@ -28,10 +41,10 @@ html.theme-dark::after { filter: brightness(.6) saturate(.9); }
 [data-season]::before {
   content: "";
   position: fixed;
-  left: var(--tree-x);
+  left: var(--left);
   bottom: 62px;
-  width: 264px;
-  height: 200px;
+  width: calc(210 * var(--px));
+  height: calc(80 * var(--px));
   z-index: -1;
   pointer-events: none;
   background: var(--bits) 0 0 / 180px 200px;
@@ -63,11 +76,10 @@ html.theme-dark::after { filter: brightness(.6) saturate(.9); }
 @keyframes snow { to { background-position: 0 300px; } }
 @keyframes glow { from { opacity: .15; } to { opacity: 1; } }
 
-/* Narrow screens: the tree stays on the left, partly behind the page, and the
-   page gets a clearing at the end where you can see all of it */
-@media (max-width: 999.98px) {
-  #wrapper { padding-bottom: 320px; }
-}
+/* Smaller windows get a smaller yard. The narrowest also get a clearing at the end
+   of the page, where you can see all of it */
+@media (max-width: 1099.98px) { html { --px: 2px; --lift: 25px; } }
+@media (max-width: 999.98px) { #wrapper { padding-bottom: 300px; } }
 
 /* The crystal ball looks like plain text until you point at it */
 #crystal { all: unset; cursor: pointer; display: inline-block; }
