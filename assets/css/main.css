@@ -162,8 +162,31 @@ html, body {
 }
 
 /* ========== GLOBAL ========== */
+/* The sky is its own layer, fixed to the screen, so the page scrolls over it */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;   /* full height even while a phone's address bar slides away */
+  z-index: -2;
+  pointer-events: none;
+  background: var(--sky);
+}
+/* The ground, fixed to the bottom of the screen in front of the sky.
+   The picture is 240x34 and drawn at 3x. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: 102px;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--ground, url("../images/ground.png")) center bottom / 720px 102px repeat-x;
+  image-rendering: pixelated;
+}
+html.theme-dark body::after { filter: brightness(.45) saturate(.8); }
 body {
-  background: var(--sky), var(--bg-col);
+  background: var(--bg-col);
   color: var(--txt);
   font-family:
       "Comic Sans MS",

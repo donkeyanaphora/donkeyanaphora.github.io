@@ -1,0 +1,80 @@
+/* The tree is always there, green, standing on the ground from main.css.
+   seasons.js sets data-season on <html> when the crystal ball is clicked,
+   which changes the tree and ground and adds petals, leaves or snow. */
+html { --tree: url("../images/seasons/tree-summer.png"); }
+[data-season="spring"] { --tree: url("../images/seasons/tree-spring.png"); --ground: url("../images/seasons/ground-spring.png"); }
+[data-season="summer"] { --tree: url("../images/seasons/tree-summer.png"); --ground: url("../images/seasons/ground-summer.png"); }
+[data-season="fall"]   { --tree: url("../images/seasons/tree-fall.png");   --ground: url("../images/seasons/ground-fall.png"); }
+[data-season="winter"] { --tree: url("../images/seasons/tree-winter.png"); --ground: url("../images/seasons/ground-winter.png"); }
+
+/* The tree: 88x98 art pixels drawn at 3x, in the middle of the left margin */
+html { --tree-x: max(-24px, calc((100vw - 740px) / 4 - 132px)); }
+html::after {
+  content: "";
+  position: fixed;
+  left: var(--tree-x);
+  bottom: 58px;
+  width: 264px;
+  height: 294px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--tree) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+html.theme-dark::after { filter: brightness(.6) saturate(.9); }
+.theme-dark[data-season="winter"] body::after { filter: brightness(.5) saturate(2); }
+
+/* Petals and leaves fall from the branches to the ground */
+[data-season]::before {
+  content: "";
+  position: fixed;
+  left: var(--tree-x);
+  bottom: 62px;
+  width: 264px;
+  height: 200px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bits) 0 0 / 180px 200px;
+  mask-image: linear-gradient(transparent, #000 25%);
+  animation: fall 9s linear infinite;
+}
+[data-season="spring"] { --bits: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200'%3E%3Cpath fill='%23f79fc3' d='M30 20h6v3h-6zM27 23h6v3h-6zM120 90h6v3h-6zM117 93h6v3h-6z'/%3E%3Cpath fill='%23ffd3e4' d='M75 150h6v3h-6zM78 153h6v3h-6z'/%3E%3C/svg%3E"); }
+[data-season="fall"] { --bits: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200'%3E%3Cpath fill='%23dd5a24' d='M33 20h3v3h-3zM30 23h9v3h-9zM33 26h3v3h-3zM138 160h3v3h-3zM135 163h9v3h-9zM138 166h3v3h-3z'/%3E%3Cpath fill='%23f59a2f' d='M93 95h3v3h-3zM90 98h9v3h-9zM93 101h3v3h-3z'/%3E%3C/svg%3E"); }
+
+/* Summer: fireflies, only at night */
+[data-season="summer"]::before { display: none; }
+.theme-dark[data-season="summer"]::before {
+  display: block;
+  background:
+    radial-gradient(circle at 40px 50px, #fff6a8 1.5px, #ffc21a 2.5px, rgba(255,194,26,.35) 4px, transparent 9px) 0 0/150px 130px,
+    radial-gradient(circle at 90px 100px, #fff6a8 1.5px, #ffc21a 2.5px, rgba(255,194,26,.35) 4px, transparent 9px) 0 0/190px 170px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+/* Winter: snow falls everywhere, not just under the tree */
+[data-season="winter"]::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  mask-image: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300' fill='%23fff'%3E%3Cpath d='M40 40h5v5h-5zM170 90h5v5h-5zM100 190h5v5h-5zM225 250h5v5h-5zM75 110h3v3h-3zM200 170h3v3h-3zM20 235h3v3h-3zM140 20h3v3h-3z'/%3E%3C/svg%3E") 0 0/260px 300px;
+  animation: snow 14s linear infinite;
+}
+@keyframes fall { to { background-position: -180px 200px; } }
+@keyframes snow { to { background-position: 0 300px; } }
+@keyframes glow { from { opacity: .15; } to { opacity: 1; } }
+
+/* Narrow screens: the tree stays on the left, partly behind the page, and the
+   page gets a clearing at the end where you can see all of it */
+@media (max-width: 999.98px) {
+  #wrapper { padding-bottom: 320px; }
+}
+
+/* The crystal ball looks like plain text until you point at it */
+#crystal { all: unset; cursor: pointer; display: inline-block; }
+#crystal:hover { animation: wiggle .5s ease-in-out; }
+#crystal:focus-visible { outline: 2px dashed var(--link); outline-offset: 4px; }
+@keyframes wiggle { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-season]::before, #crystal:hover { animation: none !important; }
+}
